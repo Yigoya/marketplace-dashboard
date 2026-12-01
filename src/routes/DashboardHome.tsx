@@ -26,37 +26,37 @@ export default function DashboardHome() {
   return (
     <div className="space-y-6">
       <PageHeader title="Dashboard" />
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
         <Card>
-          <div className="text-sm text-gray-500">Total Inquiries</div>
-          <div className="text-2xl font-semibold">{inq?.totalInquiries ?? 0}</div>
+          <div className="text-sm text-muted-foreground">Total Inquiries</div>
+          <div className="text-3xl font-semibold tracking-tight">{inq?.totalInquiries ?? 0}</div>
         </Card>
         <Card>
-          <div className="text-sm text-gray-500">Pending</div>
-          <div className="text-2xl font-semibold">{inq?.pendingInquiries ?? 0}</div>
+          <div className="text-sm text-muted-foreground">Pending</div>
+          <div className="text-3xl font-semibold tracking-tight">{inq?.pendingInquiries ?? 0}</div>
         </Card>
         <Card>
-          <div className="text-sm text-gray-500">Profile Views</div>
-          <div className="text-2xl font-semibold">{views?.totalViews ?? 0}</div>
+          <div className="text-sm text-muted-foreground">Profile Views</div>
+          <div className="text-3xl font-semibold tracking-tight">{views?.totalViews ?? 0}</div>
         </Card>
       </div>
 
       <Card>
-        <h2 className="mb-3 text-lg font-semibold text-primary">Product Revenue</h2>
+        <h2 className="mb-3 text-lg font-semibold text-foreground">Product Revenue</h2>
         <div className="h-72">
           <ResponsiveContainer>
             <BarChart data={perf}>
               <XAxis dataKey="productName" hide />
               <YAxis />
               <Tooltip />
-              <Bar dataKey="totalRevenue" fill="#2b78ac" />
+              <Bar dataKey="totalRevenue" fill="hsl(var(--primary))" />
             </BarChart>
           </ResponsiveContainer>
         </div>
       </Card>
 
       <Card>
-        <h2 className="mb-3 text-lg font-semibold text-primary">Daily Profile Views</h2>
+        <h2 className="mb-3 text-lg font-semibold text-foreground">Daily Profile Views</h2>
         <div className="h-72">
           <ResponsiveContainer>
             <LineChart data={views?.dailyViews || []}>
@@ -64,7 +64,7 @@ export default function DashboardHome() {
               <XAxis dataKey="date" tickFormatter={(v) => new Date(v).toLocaleDateString()} />
               <YAxis />
               <Tooltip labelFormatter={(v) => new Date(v as string).toLocaleString()} />
-              <Line type="monotone" dataKey="views" stroke="#2b78ac" />
+              <Line type="monotone" dataKey="views" stroke="hsl(var(--primary))" />
             </LineChart>
           </ResponsiveContainer>
         </div>

@@ -1,10 +1,12 @@
 import { cn } from '../../lib/cn'
 
-export default function PageHeader({ title, actions, className }: { title: string; actions?: React.ReactNode; className?: string }) {
+export default function PageHeader({ title, subtitle, actions, className }: { title: string; subtitle?: string; actions?: React.ReactNode; className?: string }) {
   return (
-    <div className={cn('flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between', className)}>
-      <h2 className="text-xl font-semibold tracking-tight text-gray-900">{title}</h2>
+    <div className={cn('flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between', className)}>
+      <div>
+        <h2 className="text-2xl font-semibold tracking-tight text-foreground">{title}</h2>
+        {subtitle && <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>}
+      </div>
       {actions && <div className="flex items-center gap-2">{actions}</div>}
     </div>
-  )
-}
+  )}
